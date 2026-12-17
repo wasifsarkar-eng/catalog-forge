@@ -1,0 +1,281 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f8f8f9;
+  --bg-muted: #f1f1f3;
+  --bg-hover: #f4f4f6;
+  --fg: #18181b;
+  --fg-muted: #52525b;
+  --fg-subtle: #8b8b94;
+  --line: #e6e6ea;
+  --line-strong: #d4d4da;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef0ff;
+  --danger: #dc2626;
+  --danger-soft: #fef1f1;
+  --warn: #b45309;
+  --warn-soft: #fff8e6;
+  --ok: #15803d;
+  --ok-soft: #ecfdf3;
+  --info: #0369a1;
+  --info-soft: #eaf6fd;
+  --sel: rgba(79, 70, 229, 0.09);
+  --sel-strong: rgba(79, 70, 229, 0.16);
+  --shadow: 0 1px 2px rgba(16, 16, 24, 0.06), 0 4px 16px rgba(16, 16, 24, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111113;
+  --bg-subtle: #17171a;
+  --bg-muted: #1f1f23;
+  --bg-hover: #222227;
+  --fg: #ececf0;
+  --fg-muted: #a5a5ae;
+  --fg-subtle: #74747d;
+  --line: #2a2a30;
+  --line-strong: #3a3a42;
+  --accent: #818cf8;
+  --accent-hover: #a5b0ff;
+  --accent-fg: #0b0b12;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.12);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.12);
+  --sel: rgba(129, 140, 248, 0.12);
+  --sel-strong: rgba(129, 140, 248, 0.22);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-subtle: var(--bg-subtle);
+  --color-muted: var(--bg-muted);
+  --color-hover: var(--bg-hover);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-sel: var(--sel);
+  --color-sel-strong: var(--sel-strong);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  border-color: var(--line);
+}
+
+::selection {
+  background: var(--sel-strong);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.shadow-pop {
+  box-shadow: var(--shadow);
+}
+
+/* Spreadsheet */
+.cf-grid {
+  outline: none;
+  contain: strict;
+}
+.cf-grid:focus-visible {
+  outline: none;
+}
+.cf-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: relative;
+  background: var(--bg);
+  cursor: cell;
+  flex-shrink: 0;
+}
+.cf-cell > .cf-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+.cf-cell.ro {
+  background: var(--bg-subtle);
+  color: var(--fg-muted);
+}
+.cf-cell.in-range {
+  background: var(--sel);
+}
+.cf-cell.active {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  z-index: 1;
+}
+.cf-cell.err {
+  background-image: linear-gradient(var(--danger-soft), var(--danger-soft));
+}
+.cf-cell.in-range.err {
+  background-image: linear-gradient(var(--sel), var(--sel)), linear-gradient(var(--danger-soft), var(--danger-soft));
+}
+.cf-cell .cf-flag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-top: 7px solid var(--danger);
+}
+.cf-cell .cf-flag.warn {
+  border-top-color: var(--warn);
+}
+.cf-cell .cf-cmt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-right: 7px solid transparent;
+  border-top: 7px solid var(--info);
+}
+.cf-row.selected .cf-cell {
+  background: var(--sel);
+}
+.cf-row:hover .cf-cell.rownum {
+  color: var(--fg);
+}
+.cf-cell.rownum {
+  background: var(--bg-subtle);
+  color: var(--fg-subtle);
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  cursor: default;
+  padding: 0 6px;
+}
+.cf-row.selected .cf-cell.rownum {
+  background: var(--sel-strong);
+  color: var(--accent);
+}
+.cf-hcell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 8px;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--fg-muted);
+  position: relative;
+  user-select: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cf-hcell.sel {
+  background: var(--sel-strong);
+  color: var(--fg);
+}
+.cf-resize {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+  z-index: 2;
+}
+.cf-resize:hover,
+.cf-resize.on {
+  background: var(--accent);
+  opacity: 0.5;
+}
+.cf-sticky {
+  position: sticky;
+  z-index: 2;
+}
+.cf-frozen-edge {
+  box-shadow: 4px 0 6px -4px rgba(0, 0, 0, 0.18);
+}
+.cf-drop-before {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+.cf-drop-left {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
